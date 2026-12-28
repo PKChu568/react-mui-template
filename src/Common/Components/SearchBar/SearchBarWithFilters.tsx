@@ -110,7 +110,7 @@ const SearchBarWithFilters: React.FC<SearchBarWithFiltersProps> = (props) => {
                                             textTransform: 'none',
                                             color: 'text.secondary',
                                             borderColor: 'divider',
-                                            bgcolor: 'common.white',
+                                            bgcolor: 'background.paper',
                                             fontWeight: 400,
                                             fontSize: '14px',
                                             height: 36,
@@ -161,7 +161,7 @@ const SearchBarWithFilters: React.FC<SearchBarWithFiltersProps> = (props) => {
                                                 fontWeight: 500,
                                                 lineHeight: 1.2,
                                                 letterSpacing: '0em',
-                                                color: '#333333',
+                                                color: 'text.primary',
                                             }}>
                                             {rightText.toUpperCase()}
                                         </Box>
@@ -169,8 +169,8 @@ const SearchBarWithFilters: React.FC<SearchBarWithFiltersProps> = (props) => {
                                     sx={{
                                         height: 32,
                                         minWidth: 44,
-                                        borderRadius: 2,
-                                        bgcolor: '#f2f5f7',
+                                        borderRadius: 1,
+                                        bgcolor: 'grey.100',
                                         px: 2,
                                         '.MuiChip-label': {
                                             p: 0,

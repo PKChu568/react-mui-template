@@ -44,7 +44,7 @@ export const UnsavedChangesDialog: React.FC<UnsavedChangesDialogProps> = ({
             slotProps={{
                 paper: {
                     sx: {
-                        borderRadius: 2,
+                        borderRadius: 1,
                         p: 0,
                         overflow: 'hidden',
                     }
@@ -56,7 +56,6 @@ export const UnsavedChangesDialog: React.FC<UnsavedChangesDialogProps> = ({
                         left: 0,
                         right: 0,
                         bottom: 0,
-                        backgroundColor: 'rgba(0, 0, 0, 0.2)',
                         backdropFilter: 'blur(3px)',
                     }
                 }

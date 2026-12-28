@@ -72,7 +72,7 @@ export function FilterPanel<T extends { id: number }>({
                     dense
                     disableRipple
                     sx={{
-                      borderRadius: "5px",
+                      borderRadius: 1,
                       backgroundColor: selectedFilterType === index ? theme.palette.grey[50] : "transparent",
                     }}
                     onClick={handleToggle(index)}
@@ -111,7 +111,7 @@ export function FilterPanel<T extends { id: number }>({
                         role={undefined}
                         dense
                         disableRipple
-                        sx={{ borderRadius: "5px" }}
+                        sx={{ borderRadius: 1 }}
                         onClick={() => handleChecked(filter.id, typeId)}
                       >
                         <ListItemIcon>

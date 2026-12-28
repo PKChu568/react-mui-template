@@ -118,7 +118,7 @@ export const Drawer: React.FC<DrawerProps> = ({
             height: 'calc(100% - 56.3px)',
             top: '56.3px',
             boxSizing: 'border-box',
-            borderRadius: 2,
+            borderRadius: 1,
           }
         }
       }}
@@ -161,7 +161,7 @@ export const Drawer: React.FC<DrawerProps> = ({
               sx={{
                 border: '1px solid',
                 borderColor: 'divider',
-                borderRadius: '4px'
+                borderRadius: 1
               }}
             >
               <Close />

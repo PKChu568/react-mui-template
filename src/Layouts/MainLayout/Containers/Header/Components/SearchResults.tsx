@@ -10,7 +10,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Avatar from '@mui/material/Avatar';
 import CircularProgress from '@mui/material/CircularProgress';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { styled, alpha, useTheme } from '@mui/material/styles';
+import { styled, useTheme } from '@mui/material/styles';
 import { LuBox, LuListChecks } from "react-icons/lu";
 import { useGetGlobalSearchQuery } from '@/Services/Search/SearchApi';
 import type { IGlobalSearchResult } from '@/Services/Search/IGlobalSearchResult';
@@ -135,7 +135,7 @@ export default function SearchResults({ query, onResultClick }: Readonly<SearchR
                                 primary={item.title}
                                 secondary={item.description || item.entityType}
                                 primaryTypographyProps={{ variant: 'body1', fontWeight: 600, color: 'text.primary' }}
-                                secondaryTypographyProps={{ variant: 'body2', color: 'text.disabled', noWrap: true }}
+                                secondaryTypographyProps={{ variant: 'body2', color: 'text.secondary', noWrap: true }}
                             />
                         </ListItemButton>
                     ))}
@@ -149,10 +149,10 @@ export default function SearchResults({ query, onResultClick }: Readonly<SearchR
         <Box
             sx={{
                 bgcolor: 'background.paper',
-                borderRadius: '25px',
-                boxShadow: '0 10px 40px -5px rgba(0, 0, 0, 0.1)',
+                borderRadius: 1,
+                boxShadow: theme.shadows[8],
                 overflow: 'hidden',
-                border: `1px solid ${alpha(theme.palette.divider, 0.5)}`,
+                border: `1px solid ${theme.palette.divider}`,
                 maxHeight: '60vh',
                 display: 'flex',
                 flexDirection: 'column',

@@ -99,10 +99,10 @@ export default function ViewProject() {
               onChangePage={handleChangePage}
               onChangeRowsPerPage={handleChangeRowsPerPage}
               emptyStateMessage="No tasks available to display!"
-              emptyStateIcon={<PiShieldWarningLight style={{ color: '#ff9800', fontSize: 80 }} />}
+              emptyStateIcon={<Box component={PiShieldWarningLight} sx={{ color: 'warning.main', fontSize: 80 }} />}
               selectableCols={[0]}
               onCellClick={(_colIndex, taskId) => handleTaskNavigate(taskId)}
-              tableSx={{ borderRadius: '16px', mb: '30px', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}
+              tableSx={{ borderRadius: 1, mb: '30px', display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}
             />
           )}
         </Box>

@@ -6,7 +6,6 @@ export const MuiButton: Components<Theme>["MuiButton"] = {
       textTransform: 'none',
       letterSpacing: '0.01em',
       fontWeight: 600,
-      borderRadius: 4,
     }),
     contained: () => ({
       textTransform: 'none',
@@ -28,9 +27,9 @@ export const MuiButton: Components<Theme>["MuiButton"] = {
           backgroundColor: theme.palette.buttons.contrasted.hover,
         },
         '&.Mui-disabled': {
-          backgroundColor: '#E0E0E0',
-          color: '#FEFEFE'
-        }
+          backgroundColor: theme.palette.action.disabledBackground,
+          color: theme.palette.action.disabled,
+        },
       }),
     },
     {

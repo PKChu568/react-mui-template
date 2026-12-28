@@ -52,13 +52,13 @@ const DetailedServiceCard: React.FC<{
                 height: '100%',
                 position: 'relative',
                 border: `1px solid ${theme.palette.divider}`,
-                borderRadius: 3,
+                borderRadius: 1,
                 display: "flex",
                 flexDirection: "column",
                 transition: 'all 0.2s',
                 cursor: 'pointer',
                 '&:hover': {
-                    boxShadow: theme.shadows[4],
+                    boxShadow: theme.shadows[1],
                     borderColor: theme.palette.text.disabled
                 }
             }}
@@ -83,7 +83,7 @@ const DetailedServiceCard: React.FC<{
                     sx={{
                         width: 56,
                         height: 56,
-                        borderRadius: 2,
+                        borderRadius: 1,
                         bgcolor: theme.palette.action.hover,
                         display: 'flex',
                         alignItems: 'center',
@@ -121,7 +121,7 @@ const DetailedServiceCard: React.FC<{
                                 }}
                                 sx={{
                                     textTransform: 'none',
-                                    borderRadius: 2,
+                                    borderRadius: 1,
                                     boxShadow: 'none',
                                     fontWeight: 600,
                                     px: 3,

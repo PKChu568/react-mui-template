@@ -22,7 +22,7 @@ export const StatCard: React.FC<StatCardProps> = ({ title, stats, onExternalLink
           p: 2,
           border: '1px solid',
           borderColor: 'divider',
-          borderRadius: 2,
+          borderRadius: 1,
           flex: 1,
           position: 'relative',
         }}
@@ -49,7 +49,7 @@ export const StatCard: React.FC<StatCardProps> = ({ title, stats, onExternalLink
         p: 2,
         border: '1px solid',
         borderColor: 'divider',
-        borderRadius: 2,
+        borderRadius: 1,
         flex: 1,
         position: 'relative',
         '&:hover .external-link-icon': {
@@ -70,7 +70,7 @@ export const StatCard: React.FC<StatCardProps> = ({ title, stats, onExternalLink
           transition: 'opacity 0.2s',
           border: '1px solid',
           borderColor: 'divider',
-          borderRadius: '6px',
+          borderRadius: 1,
           width: 32,
           height: 32,
         }}

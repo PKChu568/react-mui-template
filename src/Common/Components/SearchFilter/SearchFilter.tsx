@@ -9,7 +9,8 @@ import {
   MenuItem,
   Typography,
   useTheme,
-  Popover
+  Popover,
+  alpha
 } from "@mui/material";
 import React, { useEffect, useState, useRef } from "react";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -157,7 +158,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
           '& .MuiPaper-root': {
             width: 150,
             boxShadow: theme.shadows[3],
-            borderRadius: 2,
+            borderRadius: 1,
             mt: 1,
           },
           '& .MuiList-root': {
@@ -215,7 +216,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
             maxHeight: 300,
             pointerEvents: 'auto', // Re-enable pointer events for the popover content
             boxShadow: theme.shadows[3],
-            borderRadius: 2,
+            borderRadius: 1,
             overflowY: 'auto'
           },
           onMouseEnter: handleMenuMouseEnter,
@@ -237,9 +238,9 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
                   sx={{
                     borderRadius: 1,
                     py: 0.75,
-                    backgroundColor: isChecked ? '#e6f4ea' : 'transparent', // Custom light green bg
+                    backgroundColor: isChecked ? alpha(theme.palette.primary.main, 0.1) : 'transparent',
                     '&:hover': {
-                      backgroundColor: isChecked ? '#dcefe2' : 'action.hover',
+                      backgroundColor: isChecked ? alpha(theme.palette.primary.main, 0.16) : 'action.hover',
                     }
                   }}
                 >
@@ -251,7 +252,7 @@ export const SearchFilter: React.FC<SearchFilterProps> = ({
                         padding: 0,
                         color: 'text.secondary',
                         '&.Mui-checked': {
-                          color: '#34A853', // Custom green color
+                          color: 'primary.main',
                         }
                       }}
                     />

@@ -8,19 +8,18 @@ export const MuiToggleButton: Components<Theme>["MuiToggleButton"] = {
       fontWeight: 500,
       padding: '4px 12px',
       color: theme.palette.text.secondary,
+      '&:hover': {
+        backgroundColor: theme.palette.action.hover,
+      },
       '&.Mui-selected': {
-        backgroundColor: theme.palette.common.white,
-        color: theme.palette.text.primary,
-        boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.4)',
-        transform: 'scale(1.2)',
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.primary.main,
+        boxShadow: `0 0 0 1px ${theme.palette.primary.main}`,
         zIndex: 1,
         transition: 'all 0.2s',
         '&:hover': {
-          backgroundColor: theme.palette.common.white,
+          backgroundColor: theme.palette.background.paper,
         },
-      },
-      '&:hover': {
-        backgroundColor: 'rgba(0, 0, 0, 0.04)',
       },
     }),
   },

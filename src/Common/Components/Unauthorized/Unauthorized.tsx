@@ -42,7 +42,7 @@ export default function Unauthorized() {
                 sx={{
                     px: 4,
                     py: 1.5,
-                    borderRadius: 2,
+                    borderRadius: 1,
                     textTransform: 'none',
                     fontSize: '1.1rem'
                 }}

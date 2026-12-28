@@ -40,7 +40,7 @@ export const TruncatedList = <T,>({ items, renderItem, limit = 3, renderOverflow
                             bgcolor: 'action.hover',
                             px: 1,
                             py: 0.5,
-                            borderRadius: 4, // Pill shape to match tags
+                            borderRadius: '999px', // Pill shape to match tags
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',

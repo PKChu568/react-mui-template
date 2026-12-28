@@ -519,7 +519,7 @@ export const DateTimeRangePicker: React.FC<DateTimeRangePickerProps> = ({
                     sx={{
                       p: size === 'small' ? '8.5px 14px' : '16.5px 14px',
                       borderRadius: 1,
-                      borderColor: 'rgba(0, 0, 0, 0.23)',
+                      borderColor: 'grey.300',
                       color: 'text.disabled',
                       minHeight: size === 'small' ? '40px' : '56px',
                       display: 'flex',

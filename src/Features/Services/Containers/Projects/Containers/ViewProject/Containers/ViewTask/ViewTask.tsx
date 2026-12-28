@@ -34,7 +34,7 @@ export default function ViewTask() {
           flexDirection: 'column',
           gap: 2,
           bgcolor: 'background.paper',
-          borderRadius: '16px',
+          borderRadius: 1,
           border: '1px solid',
           borderColor: 'divider',
         }}>

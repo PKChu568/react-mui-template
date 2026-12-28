@@ -18,7 +18,7 @@ export default function InfoCard({
       sx={{
         height: 108,
         bgcolor: 'background.paper',
-        borderRadius: '16px',
+        borderRadius: 1,
         border: '1px solid',
         borderColor: 'divider',
         mx: 3.5,
@@ -32,14 +32,16 @@ export default function InfoCard({
         position: 'relative',
       }}
     >
-      {/* Left side: Circle with gradient and text */}
+      {/* Left side: circle and text */}
       <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
         <Box
           sx={{
             width: 57,
             height: 57,
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, rgba(160, 212, 255, 1) 0%, rgba(185, 153, 244, 1) 100%)',
+            bgcolor: 'primary.light',
+            border: '1px solid',
+            borderColor: 'primary.main',
           }}
         />
 

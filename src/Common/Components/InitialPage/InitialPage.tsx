@@ -1,4 +1,4 @@
-import { Stack, Typography, useTheme, Box } from "@mui/material";
+import { Stack, Typography, useTheme, Box, alpha } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import React from "react";
 import { Link } from "react-router-dom";
@@ -80,7 +80,7 @@ export const InitialPage: React.FC<InitialPageProps> = ({
               width: "100%",
               height: "100%",
               borderRadius: "50%",
-              backgroundColor: "rgba(0, 0, 0, 0.5)",
+              backgroundColor: alpha(theme.palette.common.black, 0.5),
               opacity: 0,
               transition: "opacity 0.3s ease",
             }}

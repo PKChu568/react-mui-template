@@ -1,4 +1,4 @@
-import { Snackbar, Alert, Slide, type SlideProps, Box, Typography } from '@mui/material';
+import { Snackbar, Alert, Slide, type SlideProps, Box, Typography, alpha } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
@@ -83,15 +83,12 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                     }}
                     sx={{
                         width: '400px',
-                        backgroundColor: (theme) => {
-                            if (theme.palette.mode === 'dark') {
-                                return theme.palette[severity].toastBg;
-                            }
-                            return theme.palette[severity].toastBg;
-                        },
-                        color: (theme) => theme.palette[severity].contrastText,
-                        borderRadius: '12px',
-                        boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 4px 12px rgba(0,0,0,0.4)' : '0 4px 12px rgba(0,0,0,0.05)',
+                        backgroundColor: (theme) => theme.palette[severity].toastBg,
+                        color: 'text.primary',
+                        border: '1px solid',
+                        borderColor: (theme) => alpha(theme.palette[severity].main, 0.3),
+                        borderRadius: 1,
+                        boxShadow: (theme) => theme.shadows[8],
                         alignItems: 'flex-start',
                         padding: '16px',
                         '& .MuiAlert-icon': {
@@ -99,10 +96,8 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                             fontSize: '28px',
                             backgroundColor: (theme) => theme.palette[severity].toastIconBg,
                             padding: '8px',
-                            borderRadius: '8px',
-                            boxShadow: (theme) => theme.palette.mode === 'dark'
-                                ? '0 2px 4px rgba(0,0,0,0.3)'
-                                : '0 2px 4px rgba(0,0,0,0.05)',  
+                            borderRadius: 1,
+                            boxShadow: (theme) => theme.shadows[1],
                             marginRight: '16px',
                             marginTop: 0,
                             display: 'flex',

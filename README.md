@@ -153,8 +153,8 @@ Put each test beside the code it checks, named `Something.test.tsx`. `await rend
 
 ### `Theme/`
 
-- `Palette/Colors/`: the colours. Start with `BaseColors.ts`.
-- `Palette/LightMuiPalette.ts` and `DarkMuiPalette.ts`: where each theme uses them.
+- `Palette/Colors/BaseColors.ts`: all the colours, named by role, for light and dark mode. Start here.
+- `Palette/createPaletteOptions.ts`: maps those colours to the MUI palette of each mode.
 - `Components/Overrides/`: the default look of MUI components, one file each.
 
 In components, use theme colours such as `text.secondary` instead of fixed ones, so dark mode works.

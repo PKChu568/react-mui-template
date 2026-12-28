@@ -140,8 +140,8 @@ const ChangePhotoDialog: React.FC<ChangePhotoDialogProps> = ({
             gap: 2,
             width: '100%',
             height: 280,
-            border: isDragActive ? `2px dashed ${theme.palette.primary.main}` : `2px dashed ${theme.palette.grey[300]}`,
-            borderRadius: '12px',
+            border: isDragActive ? `1px dashed ${theme.palette.primary.main}` : `1px dashed ${theme.palette.grey[400]}`,
+            borderRadius: 1,
             cursor: 'pointer',
             transition: 'border-color 0.3s',
             '&:hover': {

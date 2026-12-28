@@ -59,7 +59,7 @@ export const StyledPhoneInput = styled(PhoneInput)(({ theme }) => ({
     width: '100%',
     padding: '10px 14px 10px 70px',
     fontSize: '14px',
-    border: `1px solid ${theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.23)' : theme.palette.grey[300]}`,
+    border: `1px solid ${theme.palette.grey[300]}`,
     borderRadius: '8px',
     backgroundColor: theme.palette.background.paper,
     color: theme.palette.text.primary,

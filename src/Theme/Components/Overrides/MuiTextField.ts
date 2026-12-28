@@ -43,7 +43,7 @@ export const MuiTextField: Components<Theme>["MuiTextField"] = {
 					fontSize: '0.875rem', // 14px
 				},
 				'& .MuiOutlinedInput-notchedOutline': {
-					borderRadius: 7,
+					borderRadius: theme.shape.borderRadius,
 				},
 			}),
 			// Medium/default size adjustments
@@ -57,7 +57,7 @@ export const MuiTextField: Components<Theme>["MuiTextField"] = {
 					fontSize: '1rem', // 16px
 				},
 				'& .MuiOutlinedInput-notchedOutline': {
-					borderRadius: 8,
+					borderRadius: theme.shape.borderRadius,
 				},
 			}),
 		}),

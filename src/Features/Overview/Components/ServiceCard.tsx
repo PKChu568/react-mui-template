@@ -18,8 +18,10 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
         minWidth: 200,
         display: 'flex',
         flexDirection: 'column',
-        borderRadius: "16px",
+        borderRadius: 1,
         bgcolor: service.bgColor,
+        border: '1px solid',
+        borderColor: 'divider',
         cursor: 'pointer',
         transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
         '&:hover': {
@@ -33,13 +35,14 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
           sx={{
             width: 56,
             height: 56,
-            borderRadius: "16px",
+            borderRadius: 1,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             bgcolor: service.bgColor,
             mb: 2,
-            boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.08)',
+            border: '1px solid',
+            borderColor: 'divider',
           }}
         >
           {service.icon}

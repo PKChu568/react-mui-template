@@ -2,12 +2,13 @@ import { type Components, type Theme } from '@mui/material/styles';
 
 export const MuiDialog: Components<Theme>['MuiDialog'] = {
     styleOverrides: {
-        paper: {
-            borderRadius: 16,
-            boxShadow: '0px 24px 48px rgba(0, 0, 0, 0.16)',
+        paper: ({ theme }) => ({
+            borderRadius: theme.shape.borderRadius,
+            border: `1px solid ${theme.palette.divider}`,
+            boxShadow: theme.shadows[8],
             padding: 0,
             overflow: 'hidden',
-        },
+        }),
     },
     defaultProps: {
         slotProps: {

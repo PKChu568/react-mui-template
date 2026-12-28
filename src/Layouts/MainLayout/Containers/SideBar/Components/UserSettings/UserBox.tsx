@@ -181,8 +181,8 @@ const UserBox: React.FC<UserBoxProps> = ({ mini = false }) => {
 					paper: {
 						sx: {
 							width: 360,
-							borderRadius: 3,
-							boxShadow: '0px 4px 20px rgba(0, 0, 0, 0.15)',
+							borderRadius: 1,
+							boxShadow: (theme: Theme) => theme.shadows[8],
 							mt: 0,
 							ml: 1,
 							p: 2

@@ -463,7 +463,7 @@ export const Table = <T extends { id: string | number },>(props: TableProps<T>) 
         display: "flex",
         flexDirection: "column",
         bgcolor: 'background.paper',
-        borderRadius: 3,
+        borderRadius: 1,
         border: '1px solid',
         borderColor: 'divider',
         padding: 2,

@@ -39,7 +39,7 @@ const AntSwitch = styled(Switch)(({ theme }) => ({
         padding: 2,
         '&.Mui-checked': {
             transform: 'translateX(14px)',
-            color: theme.palette.common.white,
+            color: theme.palette.primary.contrastText,
             '& + .MuiSwitch-track': {
                 opacity: 1,
                 backgroundColor: theme.palette.primary.main,
@@ -47,7 +47,7 @@ const AntSwitch = styled(Switch)(({ theme }) => ({
         },
     },
     '& .MuiSwitch-thumb': {
-        boxShadow: '0 2px 4px 0 rgb(0 35 11 / 20%)',
+        boxShadow: theme.shadows[1],
         width: 14,
         height: 14,
         borderRadius: 7,
@@ -58,8 +58,7 @@ const AntSwitch = styled(Switch)(({ theme }) => ({
     '& .MuiSwitch-track': {
         borderRadius: 18 / 2,
         opacity: 1,
-        backgroundColor:
-            theme.palette.mode === 'dark' ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.25)',
+        backgroundColor: theme.palette.grey[400],
         boxSizing: 'border-box',
     },
 }));
@@ -210,14 +209,14 @@ export default function Notifications({ anchorEl, open, onClose }: Readonly<Noti
                 <List disablePadding>
                     {notifications.map((notification, index) => (
                         <Box key={notification.id}>
-                            {index > 0 && <Divider sx={{ borderColor: 'rgba(0,0,0,0.04)' }} />}
+                            {index > 0 && <Divider sx={{ borderColor: 'divider' }} />}
                             <ListItem
                                 alignItems="flex-start"
                                 sx={{
                                     py: 2,
                                     px: 3,
                                     cursor: notification.url ? 'pointer' : 'default',
-                                    '&:hover': notification.url ? { bgcolor: 'rgba(0,0,0,0.02)' } : {}
+                                    '&:hover': notification.url ? { bgcolor: 'action.hover' } : {}
                                 }}
                                 onClick={() => handleNotificationClick(notification)}
                             >
@@ -289,8 +288,8 @@ export default function Notifications({ anchorEl, open, onClose }: Readonly<Noti
                         display: 'flex',
                         flexDirection: 'column',
                         mt: 1.5,
-                        boxShadow: '0px 10px 40px -10px rgba(0,0,0,0.1)',
-                        borderRadius: 2,
+                        boxShadow: theme.shadows[8],
+                        borderRadius: 1,
                         border: '1px solid',
                     borderColor: 'divider'
                     }
@@ -319,7 +318,7 @@ export default function Notifications({ anchorEl, open, onClose }: Readonly<Noti
                 </Stack>
             </Box>
 
-            <Divider sx={{ mt: 1, borderColor: theme.palette.grey[50] }} />
+            <Divider sx={{ mt: 1, borderColor: 'divider' }} />
 
             {renderContent()}
 

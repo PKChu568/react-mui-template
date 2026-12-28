@@ -19,7 +19,6 @@ interface GlobalSearchProps {
 const StyledDialog = styled(Dialog)(({ theme }) => ({
     '& .MuiBackdrop-root': {
         backdropFilter: 'blur(4px)',
-        backgroundColor: 'rgba(0, 0, 0, 0.4)',
     },
     '& .MuiDialog-container': {
         alignItems: 'flex-start', // Align to top
@@ -35,12 +34,12 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
     },
 }));
 
-// Visual Search Bar (Pill)
+// Visual search bar
 const SearchBarContainer = styled(Box)(({ theme }) => ({
     backgroundColor: theme.palette.background.paper,
-    borderRadius: 25, // Pill shape
-    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.15)',
-    border: `2px solid ${theme.palette.primary.main}`,
+    borderRadius: theme.shape.borderRadius,
+    boxShadow: theme.shadows[8],
+    border: `1px solid ${theme.palette.primary.main}`,
     display: 'flex',
     alignItems: 'center',
     padding: theme.spacing(0.5, 2),
@@ -123,7 +122,7 @@ export default function GlobalSearch({ open, onClose }: GlobalSearchProps) {
                         fullWidth
                     />
 
-                    <IconButton size="small" aria-label="Clear search" onClick={() => setQuery('')} sx={{ color: 'text.disabled', mr: 0.5 }}>
+                    <IconButton size="small" aria-label="Clear search" onClick={() => setQuery('')} sx={{ color: 'text.secondary', mr: 0.5 }}>
                         <FiX size={20} />
                     </IconButton>
                 </SearchBarContainer>

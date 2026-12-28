@@ -85,7 +85,7 @@ const AccountSettingsDrawer: React.FC<AccountSettingsDrawerProps> = ({
               width: "100%",
               border: "1px solid",
               borderColor: "divider",
-              borderRadius: 2,
+              borderRadius: 1,
               p: 2,
             }}
           >
@@ -200,7 +200,7 @@ const AccountSettingsDrawer: React.FC<AccountSettingsDrawerProps> = ({
             sx={{
               width: "100%",
               bgcolor: 'background.paper',
-              borderRadius: 2,
+              borderRadius: 1,
               border: '1px solid',
               borderColor: 'divider',
               padding: 3,

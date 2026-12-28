@@ -24,7 +24,7 @@ export const CommonSkeleton: FunctionComponent<ICommonSkeletonProps> = ({
       width={width}
       sx={{
         my: margin,
-        borderRadius: 2,
+        borderRadius: 1,
         ...sx,
       }}
       animation={animation}

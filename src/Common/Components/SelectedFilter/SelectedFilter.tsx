@@ -66,7 +66,7 @@ export const SelectedFilterChip: React.FC<FilterChipsProps> = ({
           sx={{
             backgroundColor: theme.palette.grey[100],// Chip background color
             color: theme.palette.grey[700],
-            borderRadius:'6px',
+            borderRadius: 1,
             fontSize:12,
             '& .MuiChip-deleteIcon': {
               '&:hover': {

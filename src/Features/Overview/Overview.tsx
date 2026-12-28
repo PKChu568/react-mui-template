@@ -27,7 +27,7 @@ const Overview: React.FC = () => {
   return (
     <Paper
       sx={{
-        borderRadius: "16px",
+        borderRadius: 1,
         height: { xs: 'auto', lg: '100%' },
         display: "flex",
         flexDirection: "column",

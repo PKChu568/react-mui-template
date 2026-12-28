@@ -12,7 +12,7 @@ export const DetailPageSkeleton = () => {
             {/* InfoCard Skeleton */}
             <Box sx={{
                 bgcolor: 'background.paper',
-                borderRadius: 4,
+                borderRadius: 1,
                 px: 4,
                 py: 3,
                 mx: 3.5,
@@ -36,7 +36,7 @@ export const DetailPageSkeleton = () => {
                     width="100%"
                     height="100%"
                     sx={{
-                        borderRadius: 2,
+                        borderRadius: 1,
                         bgcolor: 'action.hover'
                     }}
                     animation="wave"

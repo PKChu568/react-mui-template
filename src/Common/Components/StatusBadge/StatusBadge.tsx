@@ -53,7 +53,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
   // Derive bg + border from a single identity color using alpha — works on both themes
   const makeConfig = (identityColor: string): ColorConfig => ({
     color: identityColor,
-    bgColor: alpha(identityColor, isDark ? 0.15 : 0.1),
+    bgColor: alpha(identityColor, isDark ? 0.12 : 0.1),
     borderColor: alpha(identityColor, isDark ? 0.4 : 0.3),
   });
 
@@ -65,7 +65,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
     Disconnected: theme.palette.error.main,
     Invited: theme.palette.info.main,
     Pending: theme.palette.warning.main,
-    Disabled: theme.palette.text.disabled,
+    Disabled: theme.palette.text.secondary,
   };
 
   // Fallback palette for hash-based tag color assignment
@@ -74,7 +74,6 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
     theme.palette.success.main,
     theme.palette.warning.main,
     theme.palette.primary.main,
-    '#26a69a',                       // teal
     theme.palette.error.main,
     theme.palette.secondary.main,
   ];
@@ -93,9 +92,9 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
     if (status?.toLowerCase() === 'tag') {
       return makeConfig(getTagIdentityColor(displayText || ''));
     }
-    // Status type: use a distinct purple
+    // Status type: one consistent colour
     if (status?.toLowerCase() === 'status') {
-      return makeConfig('#8e24aa');
+      return makeConfig(theme.palette.info.main);
     }
     // Direct status value (e.g. status='Active') — check known map first
     const identityByStatus = TEXT_IDENTITY_COLORS[displayText || ''] ?? TEXT_IDENTITY_COLORS[status] ?? null;
@@ -147,8 +146,9 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
       px={1.5}
       width={badgeWidth}
       border={borderValue}
-      bgcolor={config.bgColor}
-      sx={{ flexWrap: 'nowrap', width: badgeWidth }}
+      // The tint sits on an opaque surface, so row hover and selection can't lower the text contrast
+      bgcolor="background.paper"
+      sx={{ flexWrap: 'nowrap', width: badgeWidth, backgroundImage: `linear-gradient(${config.bgColor}, ${config.bgColor})` }}
     >
       <Stack
         direction="row"

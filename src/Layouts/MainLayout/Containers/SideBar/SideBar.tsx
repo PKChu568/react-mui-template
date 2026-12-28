@@ -16,7 +16,6 @@ import { DRAWER_WIDTH, MINI_DRAWER_WIDTH } from '../../../../Constants/constants
 import DashboardSidebarContext from './context/DashboardSidebarContext';
 import DashboardSidebarPageItem from './Components/SidebarPageItem';
 import UserBox from './Components/UserSettings/UserBox';
-import SupportCard from './Components/SupportCard';
 import SIDEBAR_CONFIG from './Config/SidebarConfig';
 import type { SidebarItem } from './Config/SidebarConfig';
 import SETTINGS_SIDEBAR_CONFIG from './Config/SettingsSidebarConfig';
@@ -290,7 +289,6 @@ export default function DashboardSidebar({
           </List>
         </Box>
         <Box sx={{ pl: mini ? 0 : .7, pr: mini ? 0 : 2, pb: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'all 0.3s ease-in-out' }}>
-          <SupportCard mini={mini} />
           <UserBox mini={mini} />
         </Box>
       </Box>

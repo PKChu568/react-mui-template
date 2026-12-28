@@ -14,7 +14,7 @@ export default function ProjectOverview({ project, onEdit }: Readonly<ProjectOve
   return (
     <Box sx={{
       bgcolor: 'background.paper',
-      borderRadius: '0 16px 16px 16px',
+      borderRadius: '0 8px 8px 8px',
       border: '1px solid',
       borderColor: 'divider',
       padding: 2,
