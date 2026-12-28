@@ -27,13 +27,13 @@ const signIn = async () => {
 
 it('redirects to login once and remembers the page', async () => {
   const redirect = vi.fn().mockResolvedValue(undefined);
-  await renderApp('/services/projects?tab=2', async () => {
+  await renderApp('/library/books?tab=2', async () => {
     vi.spyOn(await getUserManager(), 'signinRedirect').mockImplementation(redirect);
   });
 
   await waitFor(() => expect(redirect).toHaveBeenCalledTimes(1));
-  expect(redirect).toHaveBeenCalledWith({ state: { returnUrl: '/services/projects?tab=2' } });
-  expect(screen.queryByText('Website redesign')).not.toBeInTheDocument();
+  expect(redirect).toHaveBeenCalledWith({ state: { returnUrl: '/library/books?tab=2' } });
+  expect(screen.queryByText('The Paper Lighthouse')).not.toBeInTheDocument();
 });
 
 it('sends the token with API requests', async () => {
@@ -42,15 +42,15 @@ it('sends the token with API requests', async () => {
     tokens.push(request.headers.get('Authorization'));
     return HttpResponse.json(db.user);
   }));
-  await renderApp('/services/projects', signIn);
+  await renderApp('/library/books', signIn);
 
-  expect(await screen.findByText('Website redesign')).toBeInTheDocument();
+  expect(await screen.findByText('The Paper Lighthouse')).toBeInTheDocument();
   expect(tokens[0]).toBe('Bearer token-123');
 });
 
 it('blocks pages the user has no permission for', async () => {
   db.user = { ...db.user, permissions: [] };
-  await renderApp('/services/projects', signIn);
+  await renderApp('/library/books', signIn);
   expect(await screen.findByText('Unauthorized Access')).toBeInTheDocument();
 });
 

@@ -1,6 +1,6 @@
 export const PERMISSIONS = {
   OVERVIEW_READ: 'app.overview.read',
-  PROJECTS_READ: 'app.projects.read',
-  PROJECTS_MANAGE: 'app.projects.manage',
+  BOOKS_READ: 'app.books.read',
+  BOOKS_MANAGE: 'app.books.manage',
   SETTINGS_READ: 'app.settings.read',
 } as const;

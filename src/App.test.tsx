@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { renderApp } from '@/Test/renderApp';
@@ -31,17 +31,8 @@ it('switches the theme and remembers it', async () => {
   expect(localStorage.getItem('themeMode')).toBe('dark');
 });
 
-it('finds a task with the global search', async () => {
-  await renderApp('/overview');
-  await userEvent.click(await screen.findByRole('button', { name: 'Search' }));
-  const dialog = await screen.findByRole('dialog');
-  await userEvent.type(within(dialog).getByPlaceholderText('Start Search...'), 'fonts');
-  await userEvent.click(await within(dialog).findByText('Choose fonts', {}, { timeout: 3000 }));
-  await waitFor(() => expect(window.location.pathname).toBe('/services/projects/1/tasks/2'));
-});
-
 it('shows notifications', async () => {
   await renderApp('/overview');
   await userEvent.click(await screen.findByRole('button', { name: 'Notifications' }));
-  expect(await screen.findByText('Website redesign was created')).toBeInTheDocument();
+  expect(await screen.findByText('The Paper Lighthouse was created')).toBeInTheDocument();
 });

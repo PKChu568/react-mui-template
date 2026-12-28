@@ -9,7 +9,7 @@ export default function Appearance() {
 
   return (
     <Permify permissions={PERMISSIONS.SETTINGS_READ} redirect={true}>
-      <Box sx={{ px: 2, py: 1 }}>
+      <Box>
         <Typography variant="h5" fontWeight={700} color="text.heading" sx={{ mb: 2 }}>
           Appearance
         </Typography>

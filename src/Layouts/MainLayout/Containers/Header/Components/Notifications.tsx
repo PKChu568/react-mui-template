@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
 import { FiX, FiBell } from 'react-icons/fi';
-import { LuBox } from "react-icons/lu";
+import { LuBook } from "react-icons/lu";
 import { useGetNotificationsQuery, useMarkAsReadMutation, useMarkAllAsReadMutation } from '@/Services/Notification';
 import type { INotification } from '@/Services/Notification/Interfaces';
 import { format } from 'date-fns';
@@ -84,7 +84,7 @@ const PAGE_SIZE = 10;
 const getNotificationIcon = (notification: INotification, textColor: string) => {
     switch (notification.categoryId) {
         case 1:
-            return <LuBox size={20} color={textColor} />;
+            return <LuBook size={20} color={textColor} />;
         default:
             return <FiBell size={20} color={textColor} />;
     }

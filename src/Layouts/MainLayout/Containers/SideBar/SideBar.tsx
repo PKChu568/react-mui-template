@@ -1,12 +1,10 @@
 import * as React from 'react';
-import { useTheme, type Theme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import List from '@mui/material/List';
 import Toolbar from '@mui/material/Toolbar';
-import ButtonBase from '@mui/material/ButtonBase';
-import { IoChevronBackOutline, IoChevronForwardOutline } from 'react-icons/io5';
 import { matchPath, useLocation, Link } from 'react-router-dom';
 import {
   getDrawerSxTransitionMixin,
@@ -88,7 +86,7 @@ function renderNestedItems(
             padding: 0,
             my: 0,
             pl: mini ? 0 : 1,
-            minWidth: 240,
+            minWidth: mini ? 240 : 0,
           }}
         >
           {renderNestedItems(nestedItems, pathname, mini, expandedItemIds, hasPermission, level + 1)}
@@ -96,9 +94,9 @@ function renderNestedItems(
       )
       : undefined;
 
-      // Mark as selected if using exact match, or if it's a parent item and the current path starts with it
+      // A parent is only marked on its own page, or when the mini sidebar hides its children
       const isExactMatch = item.nested
-        ? pathname.startsWith(item.href)
+        ? (mini ? pathname.startsWith(item.href) : pathname === item.href)
         : pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`));
 
       return (
@@ -225,7 +223,7 @@ export default function DashboardSidebar({
   const getDrawerContent = React.useCallback(
     (viewport: 'phone' | 'tablet' | 'desktop') => (
       <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <Toolbar sx={{ px: mini ? 0 : 2 }} disableGutters={mini}>
+        <Toolbar sx={{ px: mini ? 0 : 2, minHeight: '56px !important' }} disableGutters={mini}>
           <Link
             to={MAIN_ROUTES.OVERVIEW}
             style={{
@@ -240,8 +238,6 @@ export default function DashboardSidebar({
               src={mini ? "/logo-small.svg" : "/logo.svg"}
               alt="Logo"
               sx={{
-                pt: mini ? 3 : 2,
-                pb: mini ? 3 : 2,
                 width: mini ? '100%' : '55%',
                 maxWidth: mini ? '32px' : 'none',
                 display: 'block',
@@ -391,42 +387,6 @@ export default function DashboardSidebar({
       >
         {getDrawerContent('desktop')}
       </Drawer>
-
-      {/* Collapse/Expand Button - positioned outside drawer to avoid clipping */}
-      <ButtonBase
-        aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
-        onClick={handleSetSidebarExpanded(!expanded)}
-        sx={{
-          position: 'fixed',
-          top: '50%',
-          left: mini ? MINI_DRAWER_WIDTH - 14 : DRAWER_WIDTH - 14,
-          bgcolor: 'background.paper',
-          border: '1px solid',
-          borderColor: 'divider',
-          width: 28,
-          height: 28,
-          borderRadius: 1,
-          zIndex: (theme: Theme) => theme.zIndex.drawer + 2,
-          padding: 0,
-          display: { xs: 'none', md: 'flex' },
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'text.secondary',
-          transition: (theme: Theme) => theme.transitions.create('left', {
-            easing: theme.transitions.easing.sharp,
-            duration: expanded
-              ? theme.transitions.duration.enteringScreen
-              : theme.transitions.duration.leavingScreen,
-          }),
-          '&:hover': {
-            bgcolor: 'primary.light',
-            color: 'primary.main',
-          }
-        }}
-      >
-        {expanded ? <IoChevronBackOutline style={{ strokeWidth: 16 }} />
-          : <IoChevronForwardOutline style={{ strokeWidth: 16 }} />}
-      </ButtonBase>
     </DashboardSidebarContext.Provider>
   );
 }

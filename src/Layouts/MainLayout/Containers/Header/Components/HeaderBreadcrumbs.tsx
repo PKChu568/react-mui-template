@@ -14,8 +14,8 @@ interface Breadcrumb {
 
 // Paths without a page of their own, and the path their breadcrumb opens instead
 const PATHS_WITHOUT_PAGE = [
-    // The task list is a tab on the project page
-    { pattern: `${MAIN_ROUTES.SERVICES}${MAIN_ROUTES.PROJECTS}/:projectId/${MAIN_ROUTES.TASKS}`, depth: 1 },
+    // The chapter list is a tab on the book page
+    { pattern: `${MAIN_ROUTES.LIBRARY}/${MAIN_ROUTES.BOOKS}/:bookId/${MAIN_ROUTES.CHAPTERS}`, depth: 1 },
 ];
 
 /**

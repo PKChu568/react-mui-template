@@ -10,15 +10,6 @@ export const MuiDialog: Components<Theme>['MuiDialog'] = {
             overflow: 'hidden',
         }),
     },
-    defaultProps: {
-        slotProps: {
-            backdrop: {
-                sx: {
-                    backdropFilter: 'blur(4px)',
-                },
-            },
-        },
-    },
 };
 
 export const MuiDialogTitle: Components<Theme>['MuiDialogTitle'] = {

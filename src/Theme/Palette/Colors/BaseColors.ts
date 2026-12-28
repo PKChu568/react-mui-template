@@ -55,12 +55,6 @@ const light = {
   contrastedHover: '#334155',
   contrastedText: '#FFFFFF',
 
-  serviceProjects: '#F0FDFA',
-  serviceSettings: '#F1F5F9',
-  avatarProject: '#CCFBF1',
-  avatarTask: '#E0F2FE',
-  avatarDefault: '#F1F5F9',
-
   grey50: '#F8FAFC',
   grey100: '#F1F5F9',
   grey200: '#E2E8F0',
@@ -125,12 +119,6 @@ const dark: ColorRoles = {
   contrasted: '#E2E8F0',
   contrastedHover: '#CBD5E1',
   contrastedText: '#0F172A',
-
-  serviceProjects: '#16313A',
-  serviceSettings: '#243248',
-  avatarProject: '#134E4A',
-  avatarTask: '#1E3A5F',
-  avatarDefault: '#334155',
 
   grey50: '#172033',
   grey100: '#273449',

@@ -48,26 +48,26 @@ react-mui-template/
 
 **The folders follow the user's story.** Each step the user takes into the app is one level deeper in `Features`. The example story is:
 
-> I open **Services**, choose **Projects**, open a **project**, then open one of its **tasks** and mark it as done.
+> I open **Library**, choose **Books**, open a **book**, then open one of its **chapters** and mark it as read.
 
 | Step | Folder in `src/Features` | Address |
 |---|---|---|
-| 1. Open Services | `Services/` | `/services` |
-| 2. See the projects | `Services/Containers/Projects/` | `/services/projects` |
-| 3. Open a project | `.../Projects/Containers/ViewProject/` | `/services/projects/1` |
-| 4. Open a task | `.../ViewProject/Containers/ViewTask/` | `/services/projects/1/tasks/1` |
+| 1. Open Library | `Library/` | `/library` |
+| 2. See the books | `Library/Containers/Books/` | `/library/books` |
+| 3. Open a book | `.../Books/Containers/ViewBook/` | `/library/books/1` |
+| 4. Open a chapter | `.../ViewBook/Containers/ViewChapter/` | `/library/books/1/chapters/1` |
 
 So if you know where something is in the app, you know where its code is.
 
 Each step can have the same parts. Add only the ones it needs:
 
 ```
-Projects/
-├── Projects.tsx       The page. Shows things, and leaves the logic to its hook
+Books/
+├── Books.tsx        The page. Shows things, and leaves the logic to its hook
 ├── index.ts           What other folders may import
-├── Components/        Parts used only by this step, such as ProjectDrawer
-├── Hooks/             State, API calls and event handlers, such as useProjects
-└── Containers/        The next steps in the story, such as ViewProject
+├── Components/        Parts used only by this step, such as BookDrawer
+├── Hooks/             State, API calls and event handlers, such as useBooks
+└── Containers/        The next steps in the story, such as ViewBook
 ```
 
 Form rules go in a `Validations/` folder beside the form that uses them.
@@ -75,7 +75,7 @@ Form rules go in a `Validations/` folder beside the form that uses them.
 **Where should a file go?**
 
 - Used by one step: in that step's folder.
-- Used by a step and the ones inside it: in the outer step. `ViewProject` reuses `ProjectDrawer` from `Projects` this way.
+- Used by a step and the ones inside it: in the outer step. `ViewBook` reuses `BookDrawer` from `Books` this way.
 - Used by unrelated features: in `Common`.
 
 ## How to use the other folders
@@ -93,14 +93,14 @@ You rarely need to change this. To get the signed-in user's profile or sign out,
 Show a message from anywhere:
 
 ```ts
-toast.success(ProjectCreateSuccess);
+toast.success(BookCreateSuccess);
 ```
 
 Show something only to users with a permission:
 
 ```tsx
-<Permify permissions={PERMISSIONS.PROJECTS_MANAGE}>...</Permify>
-<Button permissions={PERMISSIONS.PROJECTS_MANAGE}>Edit</Button>
+<Permify permissions={PERMISSIONS.BOOKS_MANAGE}>...</Permify>
+<Button permissions={PERMISSIONS.BOOKS_MANAGE}>Edit</Button>
 ```
 
 ### `Constants/`
@@ -109,7 +109,7 @@ Show something only to users with a permission:
 |---|---|
 | `MainRoutes.ts` | Parts of page addresses |
 | `Permissions.ts` | Permission names. They must match the ones your API returns |
-| `ServiceTagTypes.ts` | Cache tag names for `Services` |
+| `ServiceTagTypes.ts` | Cache tag names for `src/Services` |
 | `ToastMessages.ts` | Toast texts |
 | `ValidationMessages.ts` | Form error texts |
 | `AppName.ts` | The default app name |
@@ -123,7 +123,7 @@ Hooks that belong to no single feature. `useBreadcrumbNames` finds the record na
 
 - `BaseLayout/`: the frame around every page.
 - `MainLayout/Containers/SideBar/Config/`: the sidebar links. `SidebarConfig.ts` is the main menu, and `SettingsSidebarConfig.ts` is the menu inside Settings.
-- `MainLayout/Containers/Header/`: breadcrumbs, search and notifications.
+- `MainLayout/Containers/Header/`: the sidebar toggle, breadcrumbs, command palette (Cmd+K or Ctrl+K) and notifications.
 
 ### `Mocks/`
 
@@ -138,7 +138,7 @@ Add a handler to `handlers.ts` and sample data to `data.ts` to build a page befo
 One folder per API resource, with the calls in `XxxApi.ts` and the types in `Interfaces/`. Components use the hooks it creates:
 
 ```tsx
-const { data, isLoading } = useGetProjectsQuery({ page: 1 });
+const { data, isLoading } = useGetBooksQuery({ page: 1 });
 ```
 
 Requests use the browser's `fetch` through RTK Query, which also handles caching. The login token is added for you.
@@ -149,7 +149,7 @@ For state that several pages share, such as the theme. Add a file to `slices/` a
 
 ### `Test/`
 
-Put each test beside the code it checks, named `Something.test.tsx`. `await renderApp('/services/projects')` opens the whole app at that address.
+Put each test beside the code it checks, named `Something.test.tsx`. `await renderApp('/library/books')` opens the whole app at that address.
 
 ### `Theme/`
 
@@ -161,14 +161,14 @@ In components, use theme colours such as `text.secondary` instead of fixed ones,
 
 ## Add a feature
 
-For a new story such as "open Services, choose Customers, open a customer":
+For a new story such as "open Library, choose Authors, open an author":
 
-1. **API:** add `Services/Customers/`, and its tag to `ServiceTagTypes.ts`.
-2. **Pages:** add `Features/Services/Containers/Customers/`, with `Containers/ViewCustomer/` inside it. Copy `Projects` as a starting point.
+1. **API:** add `Services/Authors/`, and its tag to `ServiceTagTypes.ts`.
+2. **Pages:** add `Features/Library/Containers/Authors/`, with `Containers/ViewAuthor/` inside it. Copy `Books` as a starting point.
 3. **Addresses:** add them to `MainRoutes.ts` and `RouterConfig.tsx`.
 4. **Permissions:** add them to `Permissions.ts`.
-5. **Links:** add it to `SidebarConfig.ts` and to the cards in `Services.tsx`.
-6. **Breadcrumbs:** add the customer's name to `useBreadcrumbNames.ts`.
+5. **Links:** add it to `SidebarConfig.ts` and to the cards in `Library.tsx`.
+6. **Breadcrumbs:** add the author's name to `useBreadcrumbNames.ts`.
 7. **Example data and tests:** add handlers to `Mocks/`, and a test beside the page.
 
 ## Settings
@@ -216,4 +216,4 @@ With login on, permissions come from `GET /user-management/users/me`. With login
 1. Copy the folder without `node_modules` and `dist`.
 2. Change `name` in `package.json`, and the app name in `src/Constants/AppName.ts`.
 3. Replace `logo.svg` and `logo-small.svg` in `public/`, and the colours in `BaseColors.ts`.
-4. Build your first feature beside `Projects`, then delete the example.
+4. Build your first feature beside `Books`, then delete the example.

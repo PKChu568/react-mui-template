@@ -1,14 +1,14 @@
 import type { IToastMessage } from '@/Common/Components/ToastMessages';
 
-export const ProjectCreateSuccess: IToastMessage = { Title: 'Success', Message: 'Project was created successfully!' };
-export const ProjectUpdateSuccess: IToastMessage = { Title: 'Success', Message: 'Project was updated successfully!' };
-export const ProjectSaveError: IToastMessage = { Title: 'Failed to save project!', Message: '' };
-export const ProjectDeleteSuccess: IToastMessage = { Title: 'Success', Message: 'Project was deleted successfully!' };
-export const ProjectsDeleteSuccess: IToastMessage = { Title: 'Success', Message: 'Projects were deleted successfully!' };
-export const ProjectDeleteError: IToastMessage = { Title: 'Failed to delete project!', Message: '' };
+export const BookCreateSuccess: IToastMessage = { Title: 'Success', Message: 'Book was created successfully!' };
+export const BookUpdateSuccess: IToastMessage = { Title: 'Success', Message: 'Book was updated successfully!' };
+export const BookSaveError: IToastMessage = { Title: 'Failed to save book!', Message: '' };
+export const BookDeleteSuccess: IToastMessage = { Title: 'Success', Message: 'Book was deleted successfully!' };
+export const BooksDeleteSuccess: IToastMessage = { Title: 'Success', Message: 'Books were deleted successfully!' };
+export const BookDeleteError: IToastMessage = { Title: 'Failed to delete book!', Message: '' };
 
-export const TaskUpdateSuccess: IToastMessage = { Title: 'Success', Message: 'Task was updated successfully!' };
-export const TaskUpdateError: IToastMessage = { Title: 'Failed to update task!', Message: '' };
+export const ChapterUpdateSuccess: IToastMessage = { Title: 'Success', Message: 'Chapter was updated successfully!' };
+export const ChapterUpdateError: IToastMessage = { Title: 'Failed to update chapter!', Message: '' };
 
 export const UserUpdateSuccess: IToastMessage = { Title: 'Success', Message: 'User was updated successfully!' };
 export const UserUpdateError: IToastMessage = { Title: 'Failed to update user!', Message: '' };

@@ -115,62 +115,21 @@ export default function DashboardSidebarPageItem({
           : {})}
         sx={{
           display: 'block',
-          py: 0,
-          pl: 1,
-          pr: 0,
-          overflowX: 'visible',
+          py: 0.25,
+          px: 1,
         }}
       >
         <ListItemButton
           selected={selected}
           disabled={disabled}
           sx={{
-            mb: .8,
-            height: mini ? 50 : 'auto',
-            position: 'relative',
-            borderStartEndRadius: 0,
-            borderEndEndRadius: 0,
-            borderStartStartRadius: 4,
-            borderEndStartRadius: 4,
-            border: '.2px solid',
-            borderColor: selected ? 'divider' : 'transparent',
+            borderRadius: 1,
             color: 'text.secondary',
-            '& .MuiListItemIcon-root': {
-              color: 'text.secondary',
-            },
-            '& .MuiTypography-root': {
-              color: 'text.secondary',
-              fontWeight: 'secondary',
-            },
-            '&::before': {
-              content: '""',
-              position: 'absolute',
-              left: -6,
-              top: 1,
-              bottom: 1,
-              width: selected ? '3px' : 0,
-              backgroundColor: 'primary.dark',
-              borderRadius: '4px',
-              transition: (theme) => theme.transitions.create(['width'], {
-                duration: theme.transitions.duration.shortest,
-              }),
-            },
+            ...(mini && { flexDirection: 'column', px: 0.5 }),
+            '& .MuiListItemIcon-root': { color: 'inherit', minWidth: mini ? 0 : 36 },
             '&.Mui-selected': {
-              backgroundColor: 'background.paper',
               color: 'primary.main',
-              padding: '5px 16px 5px 16px',
-              boxShadow: 'none',
-              '&:hover': {
-                backgroundColor: 'background.paper',
-              },
-              '& .MuiListItemIcon-root': {
-                color: 'primary.main',
-              },
-              '& .MuiTypography-root': {
-                fontWeight: 'medium',
-                fontSize: mini ? 10 : 14,
-                color: 'text.primary',
-              },
+              '& .MuiTypography-root': { fontWeight: 600 },
             },
           }}
           component={LinkComponent}
@@ -186,62 +145,21 @@ export default function DashboardSidebarPageItem({
           onClick={handleClick}
         >
           {Icon || mini ? (
-            <Box
-              sx={
-                mini
-                  ? {
-                    position: 'absolute',
-                    left: '50%',
-                    top: 'calc(50% - 6px)',
-                    transform: 'translate(-50%, -50%)',
-                  }
-                  : {}
-              }
-            >
-              <ListItemIcon
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: mini ? 'center' : 'auto',
-                }}
-              >
-                {Icon ? <Icon style={iconStyle} /> : null}
-                {!Icon && mini ? (
-                  <Avatar
-                    sx={{
-                      fontSize: 10,
-                      height: 16,
-                      width: 16,
-                    }}
-                  >
-                    {title
-                      .split(' ')
-                      .slice(0, 2)
-                      .map((titleWord) => titleWord.charAt(0).toUpperCase())}
-                  </Avatar>
-                ) : null}
-              </ListItemIcon>
-              {mini ? (
-                <Typography
-                  variant="caption"
-                  sx={{
-                    position: 'absolute',
-                    bottom: -18,
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    fontSize: 10,
-                    fontWeight: 500,
-                    textAlign: 'center',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    maxWidth: MINI_DRAWER_WIDTH - 28,
-                  }}
-                >
-                  {title}
-                </Typography>
-              ) : null}
-            </Box>
+            <ListItemIcon>
+              {Icon ? <Icon style={iconStyle} /> : (
+                <Avatar sx={{ fontSize: 10, height: 16, width: 16 }}>
+                  {title
+                    .split(' ')
+                    .slice(0, 2)
+                    .map((titleWord) => titleWord.charAt(0).toUpperCase())}
+                </Avatar>
+              )}
+            </ListItemIcon>
+          ) : null}
+          {mini ? (
+            <Typography variant="caption" noWrap sx={{ fontSize: 10, color: 'inherit', maxWidth: MINI_DRAWER_WIDTH - 24 }}>
+              {title}
+            </Typography>
           ) : null}
           {mini === false ? (
             <ListItemText

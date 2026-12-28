@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { ENV } from '@/Constants/Env';
-import type { ICreateProject, IProject } from '@/Services/Projects/Interfaces';
-import type { TaskStatus } from '@/Services/Tasks/Interfaces';
+import type { ICreateBook, IBook } from '@/Services/Books/Interfaces';
+import type { ChapterStatus } from '@/Services/Chapters/Interfaces';
 import type { IUpdateCurrentUserRequest } from '@/Services/Users/Interfaces';
 import { db } from './data';
 
@@ -25,64 +25,64 @@ const paginate = <T>(items: T[], params: URLSearchParams) => {
   });
 };
 
-const projectHandlers = [
-  http.get(url('/projects/stats'), () =>
-    HttpResponse.json({ stats: [{ status: 'Total', count: db.projects.length }] })),
-  http.get(url('/projects'), ({ request }) => {
+const bookHandlers = [
+  http.get(url('/books/stats'), () =>
+    HttpResponse.json({ stats: [{ status: 'Total', count: db.books.length }] })),
+  http.get(url('/books'), ({ request }) => {
     const params = new URL(request.url).searchParams;
-    const key: keyof IProject = params.get('orderBy') === 'projectName' ? 'projectName' : 'createdAt';
+    const key: keyof IBook = params.get('orderBy') === 'bookName' ? 'bookName' : 'createdAt';
     const direction = params.get('order') === '1' ? 1 : -1;
-    const projects = db.projects
-      .filter((project) => matches(project.projectName, params.get('searchTerm')))
+    const books = db.books
+      .filter((book) => matches(book.bookName, params.get('searchTerm')))
       .sort((a, b) => a[key].localeCompare(b[key]) * direction);
-    return paginate(projects, params);
+    return paginate(books, params);
   }),
-  http.post<never, ICreateProject>(url('/projects'), async ({ request }) => {
-    const { projectName, projectDescription = null } = await request.json();
-    const id = Math.max(0, ...db.projects.map((project) => project.id)) + 1;
-    db.projects.push({ id, projectName, projectDescription, createdAt: new Date().toISOString() });
+  http.post<never, ICreateBook>(url('/books'), async ({ request }) => {
+    const { bookName, bookDescription = null } = await request.json();
+    const id = Math.max(0, ...db.books.map((book) => book.id)) + 1;
+    db.books.push({ id, bookName, bookDescription, createdAt: new Date().toISOString() });
     return HttpResponse.json(id, { status: 201 });
   }),
-  http.get<{ id: string }>(url('/projects/:id'), ({ params }) => {
-    const project = db.projects.find(({ id }) => id === Number(params.id));
-    return project ? HttpResponse.json(project) : notFound();
+  http.get<{ id: string }>(url('/books/:id'), ({ params }) => {
+    const book = db.books.find(({ id }) => id === Number(params.id));
+    return book ? HttpResponse.json(book) : notFound();
   }),
-  http.put<{ id: string }, ICreateProject>(url('/projects/:id'), async ({ params, request }) => {
-    const { projectName, projectDescription = null } = await request.json();
-    db.projects = db.projects.map((project) =>
-      project.id === Number(params.id) ? { ...project, projectName, projectDescription } : project);
+  http.put<{ id: string }, ICreateBook>(url('/books/:id'), async ({ params, request }) => {
+    const { bookName, bookDescription = null } = await request.json();
+    db.books = db.books.map((book) =>
+      book.id === Number(params.id) ? { ...book, bookName, bookDescription } : book);
     return noContent();
   }),
-  http.delete<{ id: string }>(url('/projects/:id'), ({ params }) => {
-    db.projects = db.projects.filter(({ id }) => id !== Number(params.id));
-    db.tasks = db.tasks.filter(({ projectId }) => projectId !== Number(params.id));
+  http.delete<{ id: string }>(url('/books/:id'), ({ params }) => {
+    db.books = db.books.filter(({ id }) => id !== Number(params.id));
+    db.chapters = db.chapters.filter(({ bookId }) => bookId !== Number(params.id));
     return noContent();
   }),
 ];
 
-const taskHandlers = [
-  http.get(url('/tasks/stats'), () =>
+const chapterHandlers = [
+  http.get(url('/chapters/stats'), () =>
     HttpResponse.json({
-      stats: ['Open', 'Done'].map((status) => ({
+      stats: ['Unread', 'Read'].map((status) => ({
         status,
-        count: db.tasks.filter((task) => task.status === status).length,
+        count: db.chapters.filter((chapter) => chapter.status === status).length,
       })),
     })),
-  http.get(url('/tasks'), ({ request }) => {
+  http.get(url('/chapters'), ({ request }) => {
     const params = new URL(request.url).searchParams;
     return paginate(
-      db.tasks.filter((task) =>
-        task.projectId === Number(params.get('projectId')) && matches(task.taskName, params.get('searchTerm'))),
+      db.chapters.filter((chapter) =>
+        chapter.bookId === Number(params.get('bookId')) && matches(chapter.chapterName, params.get('searchTerm'))),
       params,
     );
   }),
-  http.get<{ id: string }>(url('/tasks/:id'), ({ params }) => {
-    const task = db.tasks.find(({ id }) => id === Number(params.id));
-    return task ? HttpResponse.json(task) : notFound();
+  http.get<{ id: string }>(url('/chapters/:id'), ({ params }) => {
+    const chapter = db.chapters.find(({ id }) => id === Number(params.id));
+    return chapter ? HttpResponse.json(chapter) : notFound();
   }),
-  http.put<{ id: string }, { status: TaskStatus }>(url('/tasks/:id/status'), async ({ params, request }) => {
+  http.put<{ id: string }, { status: ChapterStatus }>(url('/chapters/:id/status'), async ({ params, request }) => {
     const { status } = await request.json();
-    db.tasks = db.tasks.map((task) => (task.id === Number(params.id) ? { ...task, status } : task));
+    db.chapters = db.chapters.map((chapter) => (chapter.id === Number(params.id) ? { ...chapter, status } : chapter));
     return noContent();
   }),
 ];
@@ -133,23 +133,23 @@ const searchHandlers = [
     const params = new URL(request.url).searchParams;
     const types = params.getAll('entityTypes');
     const results = [
-      ...db.projects.map((project) => ({
-        id: `project-${project.id}`,
-        entityType: 'project',
-        title: project.projectName,
-        description: project.projectDescription ?? '',
-        deepLink: `/services/projects/${project.id}`,
+      ...db.books.map((book) => ({
+        id: `book-${book.id}`,
+        entityType: 'book',
+        title: book.bookName,
+        description: book.bookDescription ?? '',
+        deepLink: `/library/books/${book.id}`,
         status: 'Active',
-        timestamp: project.createdAt,
+        timestamp: book.createdAt,
       })),
-      ...db.tasks.map((task) => ({
-        id: `task-${task.id}`,
-        entityType: 'task',
-        title: task.taskName,
-        description: task.taskDescription ?? '',
-        deepLink: `/services/projects/${task.projectId}/tasks/${task.id}`,
-        status: task.status,
-        timestamp: task.createdAt,
+      ...db.chapters.map((chapter) => ({
+        id: `chapter-${chapter.id}`,
+        entityType: 'chapter',
+        title: chapter.chapterName,
+        description: chapter.chapterDescription ?? '',
+        deepLink: `/library/books/${chapter.bookId}/chapters/${chapter.id}`,
+        status: chapter.status,
+        timestamp: chapter.createdAt,
       })),
     ];
     return HttpResponse.json(
@@ -162,8 +162,8 @@ const searchHandlers = [
 ];
 
 export const handlers = [
-  ...projectHandlers,
-  ...taskHandlers,
+  ...bookHandlers,
+  ...chapterHandlers,
   ...userHandlers,
   ...notificationHandlers,
   ...searchHandlers,

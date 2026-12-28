@@ -1,6 +1,6 @@
 export const SERVICE_TAG_TYPES = {
-    PROJECTS: 'Projects',
-    TASKS: 'Tasks',
+    BOOKS: 'Books',
+    CHAPTERS: 'Chapters',
     SEARCH: 'Search',
     USERS: 'Users',
     NOTIFICATIONS: 'Notifications',

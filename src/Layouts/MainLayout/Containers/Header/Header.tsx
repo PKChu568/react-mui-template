@@ -3,11 +3,13 @@ import MuiAppBar from '@mui/material/AppBar';
 import IconButton from '@mui/material/IconButton';
 import Toolbar from '@mui/material/Toolbar';
 import Stack from '@mui/material/Stack';
-import { FiBell, FiMenu, FiSearch } from 'react-icons/fi';
+import { FiBell, FiMenu } from 'react-icons/fi';
+import { LuPanelLeftClose, LuPanelLeftOpen } from 'react-icons/lu';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import Badge from '@mui/material/Badge';
 import React, { useState } from 'react';
 import HeaderBreadcrumbs from './Components/HeaderBreadcrumbs';
-import GlobalSearch from './Components/GlobalSearch';
+import CommandPalette from './Components/CommandPalette';
 import Notifications from './Components/Notifications';
 import { useGetUnreadCountQuery } from '@/Services/Notification/NotificationApi';
 
@@ -15,29 +17,23 @@ import { useGetUnreadCountQuery } from '@/Services/Notification/NotificationApi'
 const AppBar = styled(MuiAppBar)(({ theme }) => ({
   borderWidth: 0,
   boxShadow: 'none',
-  padding: '10px 0 10px 0',
   borderBottom: `1px solid ${theme.palette.divider}`,
   backgroundImage: 'none', // remove dark-mode elevation overlay
 }));
 
 interface HeaderProps {
+  sidebarExpanded: boolean;
   onMenuClick: () => void;
 }
 
-export default function Header({ onMenuClick }: Readonly<HeaderProps>) {
-  const [searchDialogOpen, setSearchDialogOpen] = useState(false);
+export default function Header({ sidebarExpanded, onMenuClick }: Readonly<HeaderProps>) {
+  const isDesktop = useMediaQuery((theme) => theme.breakpoints.up('md'));
+  const toggleLabel = sidebarExpanded ? 'Collapse sidebar' : 'Expand sidebar';
+  const PanelIcon = sidebarExpanded ? LuPanelLeftClose : LuPanelLeftOpen;
   const [notificationsAnchorEl, setNotificationsAnchorEl] = useState<HTMLButtonElement | null>(null);
   
   const { data } = useGetUnreadCountQuery();
   const unreadCount = data?.unreadCount || 0;
-
-  const handleSearchClick = () => {
-    setSearchDialogOpen(true);
-  };
-
-  const handleSearchDialogClose = () => {
-    setSearchDialogOpen(false);
-  };
 
   const handleNotificationsClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setNotificationsAnchorEl(event.currentTarget);
@@ -48,40 +44,37 @@ export default function Header({ onMenuClick }: Readonly<HeaderProps>) {
   };
 
   return (
-    <AppBar elevation={0} position="sticky" sx={{ displayPrint: 'none', bgcolor: 'background.default' }}>
-      <Toolbar sx={{ backgroundColor: 'inherit' }}>
+    <AppBar elevation={0} position="sticky" sx={{ displayPrint: 'none', bgcolor: 'background.paper' }}>
+      {/* 56px matches the sidebar's logo row and the top of the side drawers */}
+      <Toolbar sx={{ backgroundColor: 'inherit', minHeight: '56px !important', px: { xs: 1, md: 2 } }}>
         <Stack
           direction="row"
           justifyContent="space-between"
           alignItems="center"
           sx={{
-            flexWrap: 'wrap',
             width: '100%',
           }}
         >
-          {/* Left Side: Back Arrow + Breadcrumbs */}
-          <Stack direction="row" alignItems="center">
-            {/* Larger screens use the button on the edge of the sidebar */}
+          {/* Left side: sidebar toggle and breadcrumbs */}
+          <Stack direction="row" alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
             <IconButton
-              aria-label="Open menu"
+              aria-label={isDesktop ? toggleLabel : 'Open menu'}
               onClick={onMenuClick}
-              sx={{ color: 'text.secondary', display: { md: 'none' } }}
+              sx={{ color: 'text.secondary' }}
             >
-              <FiMenu size={20} />
+              {isDesktop ? <PanelIcon size={20} /> : <FiMenu size={20} />}
             </IconButton>
             <HeaderBreadcrumbs />
           </Stack>
 
-          {/* Right Side: Search + Notifications */}
+          {/* Right side: search and notifications */}
           <Stack
             direction="row"
             alignItems="center"
             spacing={1}
-            sx={{ marginLeft: 'auto', mr: 1 }}
+            sx={{ marginLeft: 'auto' }}
           >
-            <IconButton size="medium" sx={{ color: 'text.secondary' }} aria-label="Search" onClick={handleSearchClick}>
-              <FiSearch size={20} />
-            </IconButton>
+            <CommandPalette />
 
             <IconButton
               size="medium"
@@ -109,7 +102,6 @@ export default function Header({ onMenuClick }: Readonly<HeaderProps>) {
           </Stack>
         </Stack>
       </Toolbar>
-      <GlobalSearch open={searchDialogOpen} onClose={handleSearchDialogClose} />
       <Notifications
         anchorEl={notificationsAnchorEl}
         open={Boolean(notificationsAnchorEl)}

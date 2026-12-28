@@ -1,8 +1,7 @@
 import type { CSSProperties, ElementType } from 'react';
 import { MAIN_ROUTES } from '../../../../../Constants/MainRoutes';
 import { PiSquaresFour } from "react-icons/pi";
-import { GoStack } from "react-icons/go";
-import { LuBox, LuSettings } from "react-icons/lu";
+import { LuBook, LuLibrary, LuSettings } from "react-icons/lu";
 import { PERMISSIONS } from '../../../../../Constants/Permissions';
 
 export type SidebarItem = {
@@ -28,19 +27,19 @@ export const SIDEBAR_CONFIG: SidebarItem[] = [
     permissions: [PERMISSIONS.OVERVIEW_READ],
   },
   {
-    id: 'services',
-    title: 'Services',
-    icon: GoStack,
-    iconStyle: { width: 22, height: 22, strokeWidth: .3 },
-    href: `${MAIN_ROUTES.SERVICES}`,
+    id: 'library',
+    title: 'Library',
+    icon: LuLibrary,
+    iconStyle: { width: 22, height: 22 },
+    href: MAIN_ROUTES.LIBRARY,
     nested: [
       {
-        id: 'projects',
-        title: 'Projects',
-        icon: LuBox,
+        id: 'books',
+        title: 'Books',
+        icon: LuBook,
         iconStyle: { width: 22, height: 22 },
-        href: `${MAIN_ROUTES.SERVICES}${MAIN_ROUTES.PROJECTS}`,
-        permissions: [PERMISSIONS.PROJECTS_READ],
+        href: `${MAIN_ROUTES.LIBRARY}/${MAIN_ROUTES.BOOKS}`,
+        permissions: [PERMISSIONS.BOOKS_READ],
       },
     ],
   },

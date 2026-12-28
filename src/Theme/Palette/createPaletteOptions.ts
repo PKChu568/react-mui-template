@@ -75,16 +75,5 @@ export const createPaletteOptions = (mode: PaletteMode, colors: ColorRoles): Pal
         contrastText: colors.contrastedText,
       },
     },
-    services: {
-      light: {
-        projects: colors.serviceProjects,
-        settings: colors.serviceSettings,
-      },
-      searchResult: {
-        project: colors.avatarProject,
-        task: colors.avatarTask,
-        default: colors.avatarDefault,
-      },
-    },
   };
 };

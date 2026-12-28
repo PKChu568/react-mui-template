@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
 
 interface InfoCardProps {
@@ -8,85 +8,30 @@ interface InfoCardProps {
   statusText?: string;
 }
 
-export default function InfoCard({
-  name,
-  idText,
-  statusText,
-}: InfoCardProps) {
+export default function InfoCard({ name, idText, statusText }: InfoCardProps) {
   return (
     <Box
       sx={{
-        height: 108,
         bgcolor: 'background.paper',
         borderRadius: 1,
         border: '1px solid',
         borderColor: 'divider',
-        mx: 3.5,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        pl: '37px',
-        pr: 3,
-        pt: '25px',
-        pb: '25px',
-        position: 'relative',
+        gap: 2,
+        p: 3,
       }}
     >
-      {/* Left side: circle and text */}
-      <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 2 }}>
-        <Box
-          sx={{
-            width: 57,
-            height: 57,
-            borderRadius: '50%',
-            bgcolor: 'primary.light',
-            border: '1px solid',
-            borderColor: 'primary.main',
-          }}
-        />
-
-        {/* Name and ID */}
-        <Box>
-          <Typography variant="h6" fontWeight={700} color="text.heading">
-            {name}
-          </Typography>
-          <Typography
-            sx={{
-              fontFamily: 'Inter',
-              fontWeight: 400,
-              fontSize: '15.32px',
-              lineHeight: '30.6px',
-              letterSpacing: '0px',
-              color: 'text.secondary',
-            }}
-          >
-            {idText}
-          </Typography>
-        </Box>
+      <Box>
+        <Typography variant="h6" fontWeight={700} color="text.heading">
+          {name}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {idText}
+        </Typography>
       </Box>
-
-      {/* Status */}
-      {statusText && <Button
-        variant="contained"
-        color="contrasted"
-        size="small"
-        disableRipple
-        sx={{
-          width: 131,
-          pointerEvents: 'none',
-          '&::before': {
-            content: '""',
-            display: 'inline-block',
-            width: 6,
-            height: 6,
-            borderRadius: '50%',
-            bgcolor: 'currentColor',
-            mr: 1,
-          },
-        }}
-      >
-        {statusText}
-      </Button>}
+      {statusText && <Chip label={statusText} color="primary" variant="outlined" />}
     </Box>
   );
 }

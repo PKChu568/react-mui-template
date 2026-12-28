@@ -2,10 +2,10 @@ import type { RouteObject } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import { BaseLayout } from "../Layouts/BaseLayout/BaseLayout";
 import Overview from "../Features/Overview/Overview";
-import Services from "../Features/Services/Services";
-import { Projects } from "../Features/Services/Containers/Projects";
-import { ViewProject } from "../Features/Services/Containers/Projects/Containers/ViewProject";
-import { ViewTask } from "../Features/Services/Containers/Projects/Containers/ViewProject/Containers/ViewTask";
+import Library from "../Features/Library/Library";
+import { Books } from "../Features/Library/Containers/Books";
+import { ViewBook } from "../Features/Library/Containers/Books/Containers/ViewBook";
+import { ViewChapter } from "../Features/Library/Containers/Books/Containers/ViewBook/Containers/ViewChapter";
 import { Appearance } from "../Features/Settings/Containers/Appearance";
 import RequireAuth from "../Authentication/RequireAuth";
 import SigninCallback from "../Authentication/SigninCallback";
@@ -35,23 +35,23 @@ export const ROUTER_CONFIG: RouteObject[] = [
                 element: <Overview />,
             },
             {
-                path: MAIN_ROUTES.SERVICES,
+                path: MAIN_ROUTES.LIBRARY,
                 children: [
                     {
                         index: true,
-                        element: <Services />,
+                        element: <Library />,
                     },
                     {
-                        path: MAIN_ROUTES.PROJECTS,
-                        element: <Projects />,
+                        path: MAIN_ROUTES.BOOKS,
+                        element: <Books />,
                     },
                     {
-                        path: `${MAIN_ROUTES.PROJECTS}/:projectId`,
-                        element: <ViewProject />,
+                        path: `${MAIN_ROUTES.BOOKS}/:bookId`,
+                        element: <ViewBook />,
                     },
                     {
-                        path: `${MAIN_ROUTES.PROJECTS}/:projectId/${MAIN_ROUTES.TASKS}/:taskId`,
-                        element: <ViewTask />,
+                        path: `${MAIN_ROUTES.BOOKS}/:bookId/${MAIN_ROUTES.CHAPTERS}/:chapterId`,
+                        element: <ViewChapter />,
                     },
                 ],
             },

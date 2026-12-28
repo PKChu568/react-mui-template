@@ -66,7 +66,10 @@ export const BaseLayout: React.FC<BaseLayoutProps> = () => {
           minWidth: 0,
         }}
       >
-        <Header onMenuClick={() => setIsNavigationExpanded(!isNavigationExpanded)} />
+        <Header
+          sidebarExpanded={isNavigationExpanded}
+          onMenuClick={() => setIsNavigationExpanded(!isNavigationExpanded)}
+        />
         <Box
           component="main"
           sx={{
@@ -82,8 +85,7 @@ export const BaseLayout: React.FC<BaseLayoutProps> = () => {
               height: '100%',
               width: '100%',
               zIndex: 0,
-              px: 3,
-              pb: 3,
+              p: { xs: 2, md: 3 },
               position: 'relative'
             }}
           >
