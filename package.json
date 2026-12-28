@@ -1,7 +1,19 @@
 {
   "name": "react-mui-template",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "A starting point for React apps: React 19, TypeScript, MUI 7 and RTK Query, with an example API and optional login.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "typescript",
+    "mui",
+    "material-ui",
+    "redux-toolkit",
+    "rtk-query",
+    "vite",
+    "template"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -30,7 +42,6 @@
     "oidc-client-ts": "^3.3.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-dropzone": "^14.3.8",
     "react-icons": "^5.5.0",
     "react-oidc-context": "^3.3.0",
     "react-phone-number-input": "^3.4.14",

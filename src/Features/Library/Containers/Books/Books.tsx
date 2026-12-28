@@ -3,17 +3,17 @@ import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Typography, Stack, IconButton, Divider } from '@mui/material';
-import { Table } from '../../../../Common/Components/Table';
-import type { IColumn, RowMenuItem } from '../../../../Common/Components/Table/Interfaces';
-import type { SearchBarButton } from '../../../../Common/Components/Table/Interfaces/TableProps';
-import type { IBookListItem } from '../../../../Services/Books/Interfaces';
-import { DeleteConfirmationDialog } from '../../../../Common/Components/Dialogs/DeleteConfirmationDialog';
-import { Drawer } from '../../../../Common/Components/Drawer/CommonDrawer';
+import { Table } from '@/Common/Components/Table';
+import type { IColumn, RowMenuItem } from '@/Common/Components/Table/Interfaces';
+import type { SearchBarButton } from '@/Common/Components/Table/Interfaces/TableProps';
+import type { IBookListItem } from '@/Services/Books/Interfaces';
+import { DeleteConfirmationDialog } from '@/Common/Components/Dialogs/DeleteConfirmationDialog';
+import { Drawer } from '@/Common/Components/Drawer/CommonDrawer';
 import { BookDrawer } from './Components/BookDrawer';
 import { LuBook } from 'react-icons/lu';
 import useBooks from './Hooks/useBooks';
-import { Permify, usePermissions } from '../../../../Common/Components/Permify';
-import { PERMISSIONS } from '../../../../Constants/Permissions';
+import { Permify, usePermissions } from '@/Common/Components/Permify';
+import { PERMISSIONS } from '@/Constants/Permissions';
 
 type BookItem = IBookListItem;
 

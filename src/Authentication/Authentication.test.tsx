@@ -1,4 +1,5 @@
 import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { User } from 'oidc-client-ts';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -46,6 +47,25 @@ it('sends the token with API requests', async () => {
 
   expect(await screen.findByText('The Paper Lighthouse')).toBeInTheDocument();
   expect(tokens[0]).toBe('Bearer token-123');
+});
+
+it('signs out from the user menu', async () => {
+  const signOut = vi.fn().mockResolvedValue(undefined);
+  await renderApp('/overview', async () => {
+    await signIn();
+    vi.spyOn(await getUserManager(), 'signoutRedirect').mockImplementation(signOut);
+  });
+
+  await userEvent.click((await screen.findAllByRole('button', { name: 'Open user menu' }))[0]);
+  await userEvent.click(await screen.findByRole('menuitem', { name: 'Sign out' }));
+  await waitFor(() => expect(signOut).toHaveBeenCalledTimes(1));
+});
+
+it('opens the account page without any permission', async () => {
+  db.user = { ...db.user, permissions: [] };
+  await renderApp('/settings', signIn);
+  expect(await screen.findByRole('heading', { name: 'Account' })).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: 'Appearance' })).not.toBeInTheDocument();
 });
 
 it('blocks pages the user has no permission for', async () => {

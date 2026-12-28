@@ -1,7 +1,7 @@
 import { Typography, Button, Container, useTheme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import GppBadIcon from '@mui/icons-material/GppBad';
-import { MAIN_ROUTES } from '../../../Constants/MainRoutes';
+import { MAIN_ROUTES } from '@/Constants/MainRoutes';
 
 export default function Unauthorized() {
     const navigate = useNavigate();

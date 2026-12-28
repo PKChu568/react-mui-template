@@ -66,6 +66,8 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
     Invited: theme.palette.info.main,
     Pending: theme.palette.warning.main,
     Disabled: theme.palette.text.secondary,
+    Read: theme.palette.success.main,
+    Unread: theme.palette.text.secondary,
   };
 
   // Fallback palette for hash-based tag color assignment
@@ -120,7 +122,7 @@ const StatusBadge: React.FC<StatusBadgeProps> = ({
   if (width) {
     badgeWidth = width;
   } else if (status?.toLowerCase() === 'tag') {
-    badgeWidth = 'auto';
+    badgeWidth = 'fit-content';
   } else if (isCompensatory) {
     badgeWidth = 170;
   } else if (configKey === 'important') {

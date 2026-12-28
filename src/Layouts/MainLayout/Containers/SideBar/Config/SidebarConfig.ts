@@ -1,8 +1,8 @@
 import type { CSSProperties, ElementType } from 'react';
-import { MAIN_ROUTES } from '../../../../../Constants/MainRoutes';
+import { MAIN_ROUTES } from '@/Constants/MainRoutes';
 import { PiSquaresFour } from "react-icons/pi";
 import { LuBook, LuLibrary, LuSettings } from "react-icons/lu";
-import { PERMISSIONS } from '../../../../../Constants/Permissions';
+import { PERMISSIONS } from '@/Constants/Permissions';
 
 export type SidebarItem = {
   id: string;

@@ -6,6 +6,7 @@ import Library from "../Features/Library/Library";
 import { Books } from "../Features/Library/Containers/Books";
 import { ViewBook } from "../Features/Library/Containers/Books/Containers/ViewBook";
 import { ViewChapter } from "../Features/Library/Containers/Books/Containers/ViewBook/Containers/ViewChapter";
+import { Account } from "../Features/Settings/Containers/Account";
 import { Appearance } from "../Features/Settings/Containers/Appearance";
 import RequireAuth from "../Authentication/RequireAuth";
 import SigninCallback from "../Authentication/SigninCallback";
@@ -60,7 +61,11 @@ export const ROUTER_CONFIG: RouteObject[] = [
                 children: [
                     {
                         index: true,
-                        element: <Navigate to={MAIN_ROUTES.APPEARANCE} replace />,
+                        element: <Navigate to={MAIN_ROUTES.ACCOUNT} replace />,
+                    },
+                    {
+                        path: MAIN_ROUTES.ACCOUNT,
+                        element: <Account />,
                     },
                     {
                         path: MAIN_ROUTES.APPEARANCE,

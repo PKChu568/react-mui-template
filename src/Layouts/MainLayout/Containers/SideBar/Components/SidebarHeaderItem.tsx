@@ -1,8 +1,8 @@
 import * as React from 'react';
 import ListSubheader from '@mui/material/ListSubheader';
 import DashboardSidebarContext from '../context/DashboardSidebarContext';
-import { getDrawerSxTransitionMixin } from '../../../../../Common/Mixins/Mixins';
-import { DRAWER_WIDTH } from '../../../../../Constants/constants';
+import { getDrawerSxTransitionMixin } from '@/Common/Mixins/Mixins';
+import { DRAWER_WIDTH } from '@/Constants/constants';
 
 export interface DashboardSidebarHeaderItemProps {
   readonly children?: React.ReactNode;

@@ -1,6 +1,12 @@
 # React MUI Template
 
-A starting point for React apps. It uses React 19, TypeScript, MUI 7, Redux Toolkit with RTK Query, React Router 7, Formik and Yup, and Vite 7. Login is optional.
+A starting point for React apps that need more than an empty project. You get a sidebar layout with light and dark themes, an example library with list, detail and form pages, permissions, optional login, and an example API that runs in the browser.
+
+It uses React 19, TypeScript, MUI 7, Redux Toolkit with RTK Query, React Router 7, Formik and Yup, and Vite 7.
+
+![The Overview page of the template](docs/screenshot.png)
+
+To build your own app, see [Use this for a new project](#use-this-for-a-new-project). Coding agents should read [AGENTS.md](AGENTS.md). To help with the template itself, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Start
 
@@ -123,6 +129,7 @@ Hooks that belong to no single feature. `useBreadcrumbNames` finds the record na
 
 - `BaseLayout/`: the frame around every page.
 - `MainLayout/Containers/SideBar/Config/`: the sidebar links. `SidebarConfig.ts` is the main menu, and `SettingsSidebarConfig.ts` is the menu inside Settings.
+- `MainLayout/Containers/SideBar/Components/UserBox/`: the user button at the bottom of the sidebar. Its menu opens the Account page (`Features/Settings/Containers/Account/`) and signs out when login is on.
 - `MainLayout/Containers/Header/`: the sidebar toggle, breadcrumbs, command palette (Cmd+K or Ctrl+K) and notifications.
 
 ### `Mocks/`
@@ -217,3 +224,7 @@ With login on, permissions come from `GET /user-management/users/me`. With login
 2. Change `name` in `package.json`, and the app name in `src/Constants/AppName.ts`.
 3. Replace `logo.svg` and `logo-small.svg` in `public/`, and the colours in `BaseColors.ts`.
 4. Build your first feature beside `Books`, then delete the example.
+
+## License
+
+[MIT](LICENSE)

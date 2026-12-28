@@ -1,8 +1,8 @@
 import { Grid } from "@mui/material";
 import { type IColumn } from "../../Interfaces";
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import { TruncatedText } from "../../../TruncatedText";
-import { StatusBadge } from "../../../StatusBadge";
+import { TruncatedText } from "@/Common/Components/TruncatedText";
+import { StatusBadge } from "@/Common/Components/StatusBadge";
 
 export const createTextColumn = <T extends { id: number }>(
   id: keyof T,

@@ -4,6 +4,7 @@ export const MAIN_ROUTES = {
   BOOKS: "books",
   CHAPTERS: "chapters",
   SETTINGS: "/settings",
+  ACCOUNT: "account",
   APPEARANCE: "appearance",
   SIGNIN: "/signin",
   UNAUTHORIZED: "/unauthorized",

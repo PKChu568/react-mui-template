@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MAIN_ROUTES } from '../../../../../Constants/MainRoutes';
+import { MAIN_ROUTES } from '@/Constants/MainRoutes';
 import type { SelectChangeEvent } from '@mui/material';
-import type { IBookListItem } from '../../../../../Services/Books/Interfaces';
+import type { IBookListItem } from '@/Services/Books/Interfaces';
 import {
     useGetBooksQuery,
     useDeleteBookMutation,
-} from '../../../../../Services/Books/BooksApi';
+} from '@/Services/Books/BooksApi';
 import { toast } from '@/Common/Components/ToastMessages';
 import {
     BookDeleteSuccess,
     BookDeleteError,
     BooksDeleteSuccess,
-} from '../../../../../Constants/ToastMessages';
+} from '@/Constants/ToastMessages';
 
 export interface BookFormData {
     bookName: string;

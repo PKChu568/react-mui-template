@@ -9,15 +9,15 @@ import { matchPath, useLocation, Link } from 'react-router-dom';
 import {
   getDrawerSxTransitionMixin,
   getDrawerWidthTransitionMixin,
-} from '../../../../Common/Mixins/Mixins';
-import { DRAWER_WIDTH, MINI_DRAWER_WIDTH } from '../../../../Constants/constants';
+} from '@/Common/Mixins/Mixins';
+import { DRAWER_WIDTH, MINI_DRAWER_WIDTH } from '@/Constants/constants';
 import DashboardSidebarContext from './context/DashboardSidebarContext';
 import DashboardSidebarPageItem from './Components/SidebarPageItem';
-import UserBox from './Components/UserSettings/UserBox';
+import { UserBox } from './Components/UserBox';
 import SIDEBAR_CONFIG from './Config/SidebarConfig';
 import type { SidebarItem } from './Config/SidebarConfig';
 import SETTINGS_SIDEBAR_CONFIG from './Config/SettingsSidebarConfig';
-import { MAIN_ROUTES } from '../../../../Constants/MainRoutes';
+import { MAIN_ROUTES } from '@/Constants/MainRoutes';
 import { usePermissions } from '@/Common/Components/Permify';
 
 function buildPattern(href: string) {

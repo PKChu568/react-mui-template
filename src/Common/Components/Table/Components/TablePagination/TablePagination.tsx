@@ -56,7 +56,7 @@ export const TablePagination: React.FC<TablePaginationProps> = ({
             whiteSpace: 'nowrap'
           }}
         >
-          Line per page
+          Rows per page
         </Typography>
         <FormControl size="small" sx={{ minWidth: 60 }}>
           <Select

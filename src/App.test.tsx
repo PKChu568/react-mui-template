@@ -10,8 +10,8 @@ it('opens the overview without login', async () => {
   expect(window.location.pathname).toBe('/overview');
 
   await userEvent.click(screen.getAllByRole('button', { name: 'Open user menu' })[0]);
-  expect(await screen.findByRole('button', { name: 'View account' })).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument();
+  expect(await screen.findByRole('menuitem', { name: 'Account' })).toBeInTheDocument();
+  expect(screen.queryByRole('menuitem', { name: 'Sign out' })).not.toBeInTheDocument();
 });
 
 it('sends the sign-in page home when login is off', async () => {
@@ -25,7 +25,7 @@ it('shows the not found page for unknown addresses', async () => {
 });
 
 it('switches the theme and remembers it', async () => {
-  await renderApp('/settings');
+  await renderApp('/settings/appearance');
   await userEvent.click(await screen.findByRole('button', { name: 'Switch to dark mode' }));
   expect(await screen.findByText('Theme: Dark')).toBeInTheDocument();
   expect(localStorage.getItem('themeMode')).toBe('dark');

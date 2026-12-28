@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
@@ -98,7 +99,9 @@ export function FileUploadBox({
                         </Typography>
                     )}
                 </Box>
-                <Box
+                <ButtonBase
+                    component="div"
+                    disabled={disabled || uploading}
                     onClick={handleClick}
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
@@ -136,7 +139,7 @@ export function FileUploadBox({
                             </Typography>
                         </>
                     )}
-                </Box>
+                </ButtonBase>
             </Box>
             <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: 'block' }}>
                 {hint}

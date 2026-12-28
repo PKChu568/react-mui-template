@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Divider from '@mui/material/Divider';
 import DashboardSidebarContext from '../context/DashboardSidebarContext';
-import { getDrawerSxTransitionMixin } from '../../../../../Common/Mixins/Mixins';
+import { getDrawerSxTransitionMixin } from '@/Common/Mixins/Mixins';
 
 export default function DashboardSidebarDividerItem() {
   const sidebarContext = React.useContext(DashboardSidebarContext);
