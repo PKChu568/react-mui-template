@@ -75,6 +75,7 @@ export const SearchBar: React.FC<ISearchBar> = ({
           endAdornment: (
             <InputAdornment position="end">
               <IconButton
+                aria-label="Clear search"
                 onClick={handleClear}
                 size="small"
                 sx={{

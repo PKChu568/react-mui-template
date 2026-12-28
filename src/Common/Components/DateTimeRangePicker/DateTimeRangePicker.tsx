@@ -418,6 +418,7 @@ export const DateTimeRangePicker: React.FC<DateTimeRangePickerProps> = ({
           <Stack direction="row" alignItems="center" spacing={0.5}>
             {showClearButton && (currentValue.startDate || currentValue.endDate) && (
               <IconButton
+                aria-label="Clear date range"
                 size="small"
                 onClick={(e) => {
                   e.stopPropagation();

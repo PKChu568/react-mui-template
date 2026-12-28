@@ -92,7 +92,7 @@ You rarely need to change this. To get the signed-in user's profile or sign out,
 
 ### `Common/`
 
-- `Components/`: shared components such as `Table`, `Button`, `CommonDrawer`, `CommonDialog`, `TextField`, `SearchBar`, `StatusBadge` and `InfoCard`. Check here before building a new one.
+- `Components/`: shared components such as `Table`, `Button`, `Drawer`, `CommonDialog`, `TextField`, `SearchBar`, `StatusBadge` and `InfoCard`. Check here before building a new one.
 - `Interfaces/`: shared types, such as `IPaginatedResponse`.
 - `Utils/`: helpers, such as `getApiErrorMessage`.
 

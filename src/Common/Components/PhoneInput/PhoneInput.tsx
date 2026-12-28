@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import {
     Box,
     TextField,
@@ -41,6 +41,8 @@ interface CountryOption {
 }
 
 export interface PhoneInputProps {
+    /** ID of the number input, generated when not given */
+    id?: string;
     /** Current phone number value */
     value?: E164Number | undefined;
     /** Callback when value changes */
@@ -66,6 +68,7 @@ export interface PhoneInputProps {
 }
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
+    id,
     value,
     onChange,
     label,
@@ -78,6 +81,8 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     fullWidth = true,
     defaultCountry = 'US',
 }) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
     const countryOptions = React.useMemo(() => generateCountryOptions(), []);
     
     // Parse the current country from the phone number value
@@ -134,12 +139,13 @@ const PhoneInput: React.FC<PhoneInputProps> = ({
     return (
         <Box ref={setAnchorEl}>
             {label && (
-                <Typography variant="body2" sx={{ mb: 1, fontWeight: 500 }}>
+                <Typography component="label" htmlFor={inputId} variant="body2" sx={{ display: 'block', mb: 1, fontWeight: 500 }}>
                     {label}
                     {required && <Typography component="span" sx={{ color: 'error.main' }}> *</Typography>}
                 </Typography>
             )}
             <TextField
+                id={inputId}
                 value={phoneNumber}
                 onChange={handlePhoneNumberChange}
                 placeholder={placeholder}

@@ -26,7 +26,7 @@ it('checks the form, then creates a book', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Create' }));
   expect(await screen.findByText('Name is required')).toBeInTheDocument();
 
-  await userEvent.type(screen.getByPlaceholderText('Enter book name'), 'New book');
+  await userEvent.type(screen.getByRole('textbox', { name: 'Name' }), 'New book');
   await userEvent.click(screen.getByRole('button', { name: 'Create' }));
   await waitFor(() => expect(db.books.map((book) => book.bookName)).toContain('New book'));
   expect(await screen.findByText('New book')).toBeInTheDocument();
@@ -45,7 +45,7 @@ it('asks before leaving a form with unsaved changes', async () => {
   await renderApp('/library/books');
   await screen.findByText('The Paper Lighthouse');
   await userEvent.click(screen.getByRole('button', { name: 'Book' }));
-  await userEvent.type(await screen.findByPlaceholderText('Enter book name'), 'Draft');
+  await userEvent.type(await screen.findByRole('textbox', { name: 'Name' }), 'Draft');
 
   await userEvent.click(screen.getByText('Library', { selector: 'header *' }));
   expect(await screen.findByText('Discard Changes?')).toBeInTheDocument();

@@ -81,7 +81,7 @@ export const UnsavedChangesDialog: React.FC<UnsavedChangesDialogProps> = ({
                         {title}
                     </Typography>
                 </Box>
-                <IconButton onClick={onClose} size="small">
+                <IconButton aria-label="Close" onClick={onClose} size="small">
                     <CloseIcon />
                 </IconButton>
             </Box>

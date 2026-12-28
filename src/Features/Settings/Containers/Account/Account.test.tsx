@@ -8,7 +8,9 @@ it('saves a new name from the account page', async () => {
   await renderApp('/overview');
   await userEvent.click((await screen.findAllByRole('button', { name: 'Open user menu' }))[0]);
   await userEvent.click(await screen.findByRole('menuitem', { name: 'Account' }));
-  const firstName = await screen.findByDisplayValue('Sample');
+  const firstName = await screen.findByRole('textbox', { name: 'First name' });
+  expect(firstName).toHaveValue('Sample');
+  expect(screen.getByRole('textbox', { name: 'Phone' })).toBeInTheDocument();
   expect(window.location.pathname).toBe('/settings/account');
 
   await userEvent.clear(firstName);

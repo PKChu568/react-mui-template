@@ -156,6 +156,7 @@ export const Drawer: React.FC<DrawerProps> = ({
           </Box>
           {showCloseButton && (
             <IconButton
+              aria-label="Close"
               onClick={() => requestClose(onClose)}
               disabled={isLoading}
               sx={{

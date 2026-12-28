@@ -8,7 +8,7 @@ import type { IColumn, RowMenuItem } from '@/Common/Components/Table/Interfaces'
 import type { SearchBarButton } from '@/Common/Components/Table/Interfaces/TableProps';
 import type { IBookListItem } from '@/Services/Books/Interfaces';
 import { DeleteConfirmationDialog } from '@/Common/Components/Dialogs/DeleteConfirmationDialog';
-import { Drawer } from '@/Common/Components/Drawer/CommonDrawer';
+import { Drawer } from '@/Common/Components/Drawer';
 import { BookDrawer } from './Components/BookDrawer';
 import { LuBook } from 'react-icons/lu';
 import useBooks from './Hooks/useBooks';

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import {
     TextField as MuiTextField,
     Box,
@@ -39,13 +39,27 @@ const TextField: React.FC<TextFieldProps> = ({
     label,
     required,
     fullWidth = true,
+    id,
     ...props
 }) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const labelId = `${inputId}-label`;
+
+    // A select has no input to point a <label> at, so it refers to the label by its ID instead
+    const slotProps = props.select && label
+        ? { ...props.slotProps, select: { labelId, ...props.SelectProps, ...(props.slotProps?.select as object) } }
+        : props.slotProps;
+
     return (
         <Box sx={{ width: fullWidth ? '100%' : 'auto', display: 'flex', flexDirection: 'column' }}>
             {label && (
                 <LabelContainer>
-                    <LabelText variant="body2" sx={{ fontSize: 12, fontWeight: 500, color: "text.secondary" }}>
+                    <LabelText
+                        {...{ component: 'label', htmlFor: props.select ? undefined : inputId }}
+                        id={labelId}
+                        variant="body2"
+                        sx={{ fontSize: 12, fontWeight: 500, color: "text.secondary" }}>
                         {label}
                     </LabelText>
                     {required && <RequiredMark>*</RequiredMark>}
@@ -56,6 +70,8 @@ const TextField: React.FC<TextFieldProps> = ({
                 variant="outlined"
                 required={required}
                 {...props}
+                id={inputId}
+                slotProps={slotProps}
                 label={null}
                 InputLabelProps={{ shrink: false }}
             />
